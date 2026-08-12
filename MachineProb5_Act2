@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+    <head>
+    </head>
+    <body>
+        <form id="frm" onsubmit="return false">
+            <label>Enter Array Size:</label>
+            <input type="number" id="numOfArray">
+            <button onclick="arrayInput()">Start</button>
+
+            <br><br>
+
+            <label>Search Value:</label>
+            <input type="number" id="arrInput">
+            <button type="button" onclick="findValue()">Find</button>
+
+            <hr>
+
+            <p>Array: <span id="displayArray"></span></p>
+
+            <p id="para1">Value: <span id="valueElement"></span></p>
+            <p id="para2">Index at: <span id="indexValue"></span></p>
+        </form>
+
+        <script>
+            let arr = [];
+
+            function arrayInput() {
+                let numOfArray = document.getElementById("numOfArray").value;
+                let size = parseInt(numOfArray);
+                
+                if (isNaN(size) || size <= 0) {
+                    alert("Please enter a valid number of indices.");
+                    return;
+                }
+
+                arr = [];
+                let i = 0;
+
+                while (i < size) {
+                    let value = prompt(`Enter value for index ${i}:`);
+                    if (value === null) return; 
+                    arr[i] = value;
+                    i++;
+                }
+
+                document.getElementById("displayArray").innerHTML = arr;
+            }
+
+            function findValue() {
+                let arrInput = document.getElementById("arrInput").value;
+                let arrValue = parseInt(arrInput);
+                let valueFound = false;
+                let foundIndex = -1;
+
+                for (let i = 0; i < arr.length; i++) {
+                    if (arr[i] == arrValue) {
+                        valueFound = true;
+                        foundIndex = i;
+                        break;
+                    }
+                }
+
+                if (valueFound) {
+                    document.getElementById("valueElement").innerHTML = arrValue;
+                    document.getElementById("indexValue").innerHTML = foundIndex;
+                } else {
+                    document.getElementById("valueElement").innerHTML = "Value not found in array";
+                    document.getElementById("indexValue").innerHTML = "";
+                }
+            }
+        </script>
+    </body>
+</html>
